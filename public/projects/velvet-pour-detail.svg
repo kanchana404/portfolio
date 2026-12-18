@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="cv-cocktail" x2=".8" y2="1">
+      <stop stop-color="#fbf3bf"/><stop offset=".24" stop-color="#d7eb8b"/><stop offset=".51" stop-color="#c9da6d"/><stop offset=".8" stop-color="#f2e481"/><stop offset="1" stop-color="#77a43e"/>
+    </linearGradient>
+    <linearGradient id="cv-glass" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#fff" stop-opacity=".1"/><stop offset=".12" stop-color="#fff" stop-opacity=".58"/><stop offset=".19" stop-color="#fff" stop-opacity=".12"/><stop offset=".64" stop-color="#fff" stop-opacity=".02"/><stop offset=".85" stop-color="#0c421e" stop-opacity=".24"/><stop offset=".94" stop-color="#fff" stop-opacity=".51"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="cv-leaf" x2=".95" y2=".56">
+      <stop stop-color="#a4d033"/><stop offset=".31" stop-color="#64a224"/><stop offset="1" stop-color="#185c30"/>
+    </linearGradient>
+    <linearGradient id="cv-mint" x2=".75" y2=".8">
+      <stop stop-color="#19372c"/><stop offset="1" stop-color="#0b261f"/>
+    </linearGradient>
+    <g id="cv-mintleaf" stroke-linejoin="round">
+      <path d="M0 0Q-33 -4 -54 -24L-50 -25 -64 -34 -60 -36Q-71 -43 -77 -66Q-35 -65 -17 -43L-18 -47Q0 -28 0 0Z" fill="url(#cv-leaf)" stroke="#2e762f" stroke-width="1.5"/>
+      <path d="M0 0Q-31 -35 -70 -61M-52 -49L-34 -46M-41 -39 -52 -38M-30 -28 -23 -36M-17 -17 -34 -19" fill="none" stroke="#d5e677" stroke-width="1.6" opacity=".67"/>
+    </g>
+    <g id="cv-lime">
+      <circle r="54" fill="#4b8a2a"/><circle r="48" fill="#f2efb4"/>
+      <circle r="44" fill="#b5d150"/>
+      <path d="M-44 0H44M0 -44V44M-31 -31 31 31M31 -31 -31 31" stroke="#fcf9cc" stroke-width="4"/>
+      <circle r="6" fill="#f3f1c8"/>
+      <path d="M-26 -14 -14 -7M-14 -29 -8 -17M10 -21 13 -30M16 -6 32 -12M16 8 31 15M7 15 15 31M-14 31 -7 15M-32 13 -16 7" stroke="#e6ec9d" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="cv-mojito">
+      <ellipse cx="109" cy="328" rx="105" ry="10" fill="#071c16" opacity=".66"/>
+      <path d="M30 81 49 303Q51 323 111 323T173 304L194 81Z" fill="url(#cv-glass)" stroke="#ffffffb3" stroke-width="2.5"/>
+      <path d="M39 109 55 295Q61 307 112 307T167 295L185 109Z" fill="url(#cv-cocktail)"/>
+      <path d="M97 210 153 5" stroke="#dbc984" stroke-width="8" stroke-linecap="round"/>
+      <path d="M96 210 152 5" stroke="#f9e9b5" stroke-width="2.5"/>
+      <use href="#cv-mintleaf" transform="translate(121 271) rotate(-18) scale(.86)"/>
+      <use href="#cv-mintleaf" transform="translate(132 300) rotate(58) scale(.58)"/>
+      <use href="#cv-lime" transform="translate(120 228) scale(.88 1) rotate(32)"/>
+      <use href="#cv-mintleaf" transform="translate(111 193) rotate(98) scale(.72)"/>
+      <use href="#cv-mintleaf" transform="translate(132 269) scale(.61)"/>
+      <g fill="#fffff076" stroke="#ffffffa8" stroke-width="3">
+        <rect x="55" y="129" width="62" height="61" rx="9" transform="rotate(-18 87 158)"/>
+        <rect x="102" y="91" width="64" height="60" rx="9" transform="rotate(28 134 121)"/>
+        <rect x="60" y="75" width="57" height="54" rx="8" transform="rotate(-14 89 102)"/>
+        <rect x="63" y="232" width="43" height="54" rx="6" transform="rotate(-11 85 260)"/>
+      </g>
+      <use href="#cv-mintleaf" transform="translate(105 106) rotate(42) scale(1.03)"/>
+      <use href="#cv-mintleaf" transform="translate(110 100) rotate(-23) scale(.92)"/>
+      <use href="#cv-mintleaf" transform="translate(109 109) rotate(91) scale(.79)"/>
+      <use href="#cv-mintleaf" transform="translate(116 120) rotate(136) scale(.85)"/>
+      <path d="M30 81 49 303Q51 323 111 323T173 304L194 81Z" fill="url(#cv-glass)"/>
+      <path d="M47 106 60 272M184 103 176 192M56 308Q107 328 166 307" stroke="white" stroke-width="5" fill="none" opacity=".75" stroke-linecap="round"/>
+      <ellipse cx="112" cy="81" rx="82" ry="12" fill="none" stroke="#ffffef" stroke-width="2.5"/>
+      <use href="#cv-lime" transform="translate(181 95) rotate(16) scale(.78 .88)"/>
+      <path d="M141 83Q171 94 193 82" stroke="#fff" stroke-width="2" fill="none"/>
+    </g>
+  </defs>
+  <rect width="640" height="360" fill="url(#cv-mint)"/>
+  <path d="M0 291 Q300 303 640 283V360H0Z" fill="#1e392b"/>
+  <use href="#cv-mojito" transform="translate(355 15) scale(.94)"/>
+  <text x="54" y="82" font-weight="540" font-size="16" letter-spacing="3.8" fill="#e4dba9">THE CLASSICS</text>
+  <text x="49" y="181" fill="#fffde9" font-size="96" letter-spacing="-4.5" font-family="Georgia,serif">Mojito</text>
+  <text x="54" y="230" fill="#c9d5bb" font-size="22" font-weight="400">Rum, lime &amp; mint</text>
+  <text x="54" y="308" fill="#f4eccb" font-size="22" font-weight="500">View cocktails</text>
+  <path d="M216 301H258M247 290 259 301 247 312" fill="none" stroke="#f4eccb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect y="354" width="640" height="6" fill="#ffffff2b"/><rect y="354" width="236" height="6" fill="#e4dba9"/>
+</svg>

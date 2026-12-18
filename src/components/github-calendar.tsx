@@ -1,6 +1,6 @@
 "use client";
 
-import { Highlighter } from "@/components/magicui/highlighter";
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 type ContributionLevel =
@@ -39,7 +39,7 @@ const LEGEND_LEVELS: ContributionLevel[] = [
   "FOURTH_QUARTILE",
 ];
 
-export default function GithubCalendar() {
+export default function GithubCalendar({ profile }: { profile: string }) {
   const [data, setData] = useState<CalendarData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -62,30 +62,35 @@ export default function GithubCalendar() {
       .catch(() => setError("Failed to load contributions"));
   }, []);
 
-  if (error) {
-    return (
-      <p className="text-sm text-muted-foreground">
-        Couldn&apos;t load GitHub contributions right now.
-      </p>
-    );
-  }
+  const profileLink = (
+    <a
+      className="inline-flex w-fit items-center gap-1 rounded-sm text-sm font-medium underline underline-offset-4 hover:decoration-2"
+      href={profile}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      GitHub profile
+      <ArrowUpRight aria-hidden className="size-3.5" />
+    </a>
+  );
+
+  if (error) return profileLink;
 
   if (!data) {
     return <div className="h-[140px] w-full animate-pulse rounded-md bg-muted" />;
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      <p className="text-sm text-muted-foreground">
-        {/* The count carries the section, so it gets a hand-drawn underline,
-            in ink like every other marked word. */}
-        <Highlighter action="underline" strokeWidth={2} isView delay={200}>
-          <span className="whitespace-nowrap font-medium tabular-nums text-foreground">
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <p className="text-sm text-muted-foreground">
+          <span className="font-medium tabular-nums text-foreground">
             {data.totalContributions.toLocaleString()}
           </span>
-        </Highlighter>
-        {" contributions in the last year"}
-      </p>
+          {" contributions in the last year"}
+        </p>
+        {profileLink}
+      </div>
 
       {/*
         data-lenis-prevent-horizontal: Lenis otherwise claims any wheel event
@@ -101,7 +106,7 @@ export default function GithubCalendar() {
         data-lenis-prevent-horizontal
         className="overflow-x-auto rounded-sm pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <div className="flex gap-[3px]">
+        <div className="flex min-w-[36rem] gap-[3px]">
           {data.weeks.map((week, wi) => {
             // The first week may start mid-week, so pad the top so each row
             // lines up with the correct weekday (Sun at top, like GitHub).
@@ -110,9 +115,9 @@ export default function GithubCalendar() {
                 ? new Date(week.contributionDays[0].date).getUTCDay()
                 : 0;
             return (
-              <div key={wi} className="flex flex-col gap-[3px]">
+              <div key={wi} className="flex flex-1 flex-col gap-[3px]">
                 {Array.from({ length: pad }).map((_, i) => (
-                  <div key={`pad-${i}`} className="size-[11px] rounded-[2px]" />
+                  <div key={`pad-${i}`} className="aspect-square rounded-[2px]" />
                 ))}
                 {week.contributionDays.map((day) => (
                   <div

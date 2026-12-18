@@ -1,11 +1,4 @@
 import { Icons } from "@/components/icons";
-import { Braces, HomeIcon, NotebookIcon, WrenchIcon } from "lucide-react";
-import { Docker } from "@/components/ui/svgs/docker";
-import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
-import { Nodejs } from "@/components/ui/svgs/nodejs";
-import { Postgresql } from "@/components/ui/svgs/postgresql";
-import { ReactLight } from "@/components/ui/svgs/reactLight";
-import { Typescript } from "@/components/ui/svgs/typescript";
 import {
   SITE_CONTACT_EMAIL,
   SITE_NAME,
@@ -21,58 +14,28 @@ export const DATA = {
   name: SITE_NAME,
   url: SITE_URL,
   location: "Sri Lanka",
-  description:
-    "I'm a software engineer at Cortana\u00a0AI and co\u2011founder of Ryzera Technologies. I build SaaS products, from micro SaaS to enterprise scale, plus AI automation with React, Next.js, and Node.js.",
-  // The one phrase in `description` the hero underlines by hand: the current
-  // role. The name above it already carries the page's strong mark.
-  // "Cortana\u00a0AI": a non-breaking space so the brand never splits across
-  // lines, and "co\u2011founder" a non-breaking hyphen so desktop widths do not
-  // break it after "co-". The mark text must match `description` exactly.
-  descriptionMarks: [{ text: "software engineer at Cortana\u00a0AI", action: "underline" }],
-  // Markdown. Links are the "references" style of the Magic UI template:
-  // in-page anchors for things shown further down, external links otherwise.
+  introduction: {
+    role: "Software engineer",
+    employer: "Cortana AI",
+    venture: "Ryzera Technologies",
+  },
   summary:
-    "I'm **Kavitha Kanchana** (he/him), pursuing my [B.Sc. in Software Engineering at Birmingham City University](/#education). I build SaaS products and AI automation as a software engineer at [Cortana AI](https://usecortana.ai), and I co-founded [Ryzera Technologies](https://www.ryzera.lk). I care about scalable architecture, subscription and payment systems, and clean REST APIs. My team [won two awards at IDEALIZE 2026](/#hackathons) with an AI voice agent, and I [contribute to open source](https://github.com/kanchana404).",
-  // The round hero portrait. Structured data and the OG card keep using the
-  // photographic headshot (SITE_AVATAR in @/lib/site).
+    "I build SaaS products and AI tools. My team’s voice agent, **Amathum AI**, takes orders and books appointments over the phone in Sinhala, Tamil and English.",
+  achievement: "Two awards at IDEALIZE 2026",
   avatarUrl: SITE_PORTRAIT,
-  // Shown as chips in the Skills section, in this order. Every chip has a
-  // mark: `icon` is an inline SVG component (components/ui/svgs, from the
-  // Magic UI template, or a lucide glyph for concepts that have no brand), and
-  // `logo` is a file in public/skills (devicon, MIT; Simple Icons, CC0, with
-  // the brand colour baked in). `invertOnDark` flips black marks to white on
-  // the dark theme.
   skills: [
-    { name: "JavaScript", logo: "/skills/javascript.svg" },
-    { name: "TypeScript", icon: Typescript },
-    { name: "React", icon: ReactLight },
-    { name: "Next.js", icon: NextjsIconDark },
-    { name: "Redux", logo: "/skills/redux.svg" },
-    { name: "Three.js", logo: "/skills/threejs.svg", invertOnDark: true },
-    // GSAP's current mark is its wordmark (Simple Icons, brand #0AE448), cropped
-    // to the letters and drawn by height so it stays legible at chip size.
-    { name: "GSAP", logo: "/skills/gsap.svg", logoWide: true },
-    { name: "Tailwind CSS", logo: "/skills/tailwindcss.svg" },
-    { name: "Node.js", icon: Nodejs },
-    { name: "Express.js", logo: "/skills/express.svg", invertOnDark: true },
-    { name: "MongoDB", logo: "/skills/mongodb.svg" },
-    { name: "PostgreSQL", icon: Postgresql },
-    { name: "REST APIs", icon: Braces },
-    { name: "OpenAI API", logo: "/skills/openai.svg", invertOnDark: true },
-    { name: "n8n", logo: "/skills/n8n.svg" },
-    { name: "Make.com", logo: "/skills/make.svg" },
-    { name: "Docker", icon: Docker },
-    { name: "Git", logo: "/skills/git.svg" },
-    // The site's own CI runs on GitHub Actions (.github/workflows/ci.yml).
-    { name: "CI/CD", logo: "/skills/githubactions.svg" },
-    { name: "Google Cloud", logo: "/skills/googlecloud.svg" },
-    { name: "Microsoft Azure", logo: "/skills/azure.svg" },
-    { name: "Heroku", logo: "/skills/heroku.svg" },
+    {
+      group: "Frontend",
+      items: ["JavaScript", "TypeScript", "React", "Next.js", "Redux", "Three.js", "GSAP", "Tailwind CSS"],
+    },
+    { group: "Backend", items: ["Node.js", "Express.js", "PostgreSQL", "MongoDB", "REST APIs"] },
+    { group: "AI & automation", items: ["OpenAI API", "n8n", "Make.com"] },
+    { group: "Infrastructure", items: ["Docker", "Git", "CI/CD", "Google Cloud", "Microsoft Azure", "Heroku"] },
   ],
   navbar: [
-    { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/blog", icon: NotebookIcon, label: "Blog" },
-    { href: "/tools", icon: WrenchIcon, label: "Tools" },
+    { href: "/", label: "Home" },
+    { href: "/#projects", label: "Projects" },
+    { href: "/blog", label: "Blog" },
   ],
   contact: {
     email: SITE_CONTACT_EMAIL,
@@ -221,21 +184,15 @@ export const DATA = {
   ],
   projects: [
     {
-      title: "Kaidenz Clothing - Full-Stack E-commerce Platform",
+      artwork: "shop",
+      title: "Kaidenz Clothing",
       href: "https://kaidenz-clothing.vercel.app",
       dates: "2024",
       active: true,
       featured: true,
       description:
-        "A full-stack e-commerce platform with a Next.js storefront, a Java EE6 backend, and secure Stripe checkout, built end to end.",
-      technologies: [
-        "Next.js",
-        "Java EE6",
-        "Stripe",
-        "Full-Stack",
-        "E-commerce",
-        "Payment Integration",
-      ],
+        "A clothing store with a Next.js storefront, a Java backend and Stripe checkout.",
+      technologies: ["Next.js", "Java EE6", "Stripe"],
       links: [
         {
           type: "Live Demo",
@@ -254,25 +211,18 @@ export const DATA = {
         },
       ],
       category: "E-commerce",
-      // 16:9 covers made from the prompts in docs/project-covers.md.
       image: "/projects/kaidenz-clothing.webp",
       video: "",
     },
     {
-      title: "GSAP Animation Project",
+      artwork: "gsap",
+      title: "Velvet Pour",
       href: "https://lnkd.in/gt4MJYJg",
       dates: "2024",
       active: true,
       description:
-        "My inaugural GSAP animation endeavor! Delved into GSAP, crafting a web project adorned with seamless animations. Witnessing how animations breathe vitality into a website is truly remarkable. Built with React, Vite, GSAP, and Tailwind CSS to create engaging and smooth user experiences.",
-      technologies: [
-        "React",
-        "Vite",
-        "GSAP",
-        "Tailwind CSS",
-        "Animation",
-        "Front-End",
-      ],
+        "A cocktail bar website where scrolling drives the animation. I used GSAP with React to move between sections and showcase each drink.",
+      technologies: ["React", "Vite", "GSAP"],
       links: [
         {
           type: "Live Demo",
@@ -290,26 +240,20 @@ export const DATA = {
           icon: <Icons.linkedin className="size-3" />,
         },
       ],
-      category: "Animation",
+      category: "GSAP animation",
       image: "/projects/gsap-animation.webp",
       video: "",
     },
     {
-      title: "Google Business API Integration",
+      artwork: "reviews",
+      title: "Google Business reviews",
       href: "https://github.com/kanchana404/Google-bussiness-api-Get-reviews-and-Reply-reviews",
       dates: "2024",
       active: true,
       featured: true,
       description:
-        "A Next.js integration for the Google Business Profile API: OAuth, multi-location management, and real-time review fetching with one-click replies.",
-      technologies: [
-        "Next.js 14",
-        "TypeScript",
-        "Google My Business API",
-        "OAuth",
-        "API Integration",
-        "Review Management",
-      ],
+        "Manage multiple Google Business Profile locations, read new reviews and reply to customers from one place.",
+      technologies: ["Next.js", "TypeScript", "OAuth"],
       links: [
         {
           type: "GitHub",
@@ -327,20 +271,14 @@ export const DATA = {
       video: "",
     },
     {
-      title: "Fit For Hire - AI-Powered HR Platform",
+      artwork: "hiring",
+      title: "Fit for Hire",
       href: "https://github.com/kanchana404/Fit-For-Hire",
       dates: "2024",
       active: true,
       description:
-        "MicroSaaS web application built for the JS Mastery Hackathon by Adrian Hajdin and JavaScript Mastery. This AI-powered platform replaces traditional HR managers by analyzing resumes and matching candidates with the best job opportunities available. Employers can post job openings, and candidates can easily apply - all seamlessly managed with AI technology.",
-      technologies: [
-        "AI/ML",
-        "HR Tech",
-        "OpenAI",
-        "MicroSaaS",
-        "Job Matching",
-        "Resume Analysis",
-      ],
+        "A hiring platform that matches résumés to open roles and lets candidates apply.",
+      technologies: ["OpenAI", "Micro SaaS"],
       links: [
         {
           type: "GitHub",
@@ -358,20 +296,14 @@ export const DATA = {
       video: "",
     },
     {
-      title: "AI-Powered Document Summarizer",
+      artwork: "documents",
+      title: "Document summarizer",
       href: "#",
       dates: "2024",
       active: true,
       description:
-        "Built an AI-driven application leveraging OpenAI's GPT-4 to transform online documents into user-friendly summaries. Developed a React and Redux based web app that showcases ability to integrate cutting-edge AI APIs into practical solutions. Demonstrates initiative in exploring advanced technologies to solve real-world problems.",
-      technologies: [
-        "React",
-        "Redux",
-        "OpenAI API",
-        "GPT-4",
-        "AI Integration",
-        "Document Processing",
-      ],
+        "Turn online documents into shorter summaries using GPT-4.",
+      technologies: ["React", "Redux", "OpenAI API"],
       links: [
         {
           type: "View Project",
@@ -384,20 +316,14 @@ export const DATA = {
       video: "",
     },
     {
-      title: "n8n RAG Agent with Web UI",
+      artwork: "agent",
+      title: "n8n knowledge agent",
       href: "#",
       dates: "2024",
       active: true,
       description:
-        "Built an intelligent RAG (Retrieval Augmented Generation) agent using n8n platform. Developed custom web interface for seamless user interaction and AI-powered automation workflows. Advanced AI/ML integration for intelligent data processing and response generation.",
-      technologies: [
-        "n8n",
-        "AI/ML",
-        "RAG",
-        "Web Development",
-        "Automation",
-        "Intelligent Systems",
-      ],
+        "A web interface for asking questions with an n8n agent that retrieves relevant information before responding.",
+      technologies: ["n8n", "RAG"],
       links: [
         {
           type: "View Project",
@@ -410,20 +336,14 @@ export const DATA = {
       video: "",
     },
     {
-      title: "Interactive Travel Web Application",
+      artwork: "travel",
+      title: "Interactive travel",
       href: "#",
       dates: "2024",
       active: true,
       description:
-        "Created an interactive travel web application featuring a 3D solar system simulation using Three.js. Combines creative design with technical depth, showcasing ability to build visually rich front-end experiences with advanced 3D graphics and animations.",
-      technologies: [
-        "React",
-        "Three.js",
-        "3D Graphics",
-        "Interactive Design",
-        "Web Development",
-        "Animation",
-      ],
+        "A travel website with an interactive 3D simulation of the solar system.",
+      technologies: ["React", "Three.js"],
       links: [
         {
           type: "View Project",
@@ -436,20 +356,14 @@ export const DATA = {
       video: "",
     },
     {
-      title: "AI-Enabled SaaS Image Editing Application",
+      artwork: "editor",
+      title: "AI image editor",
       href: "#",
       dates: "2024",
       active: true,
       description:
-        "Developed a comprehensive SaaS image editing application complete with payment and credit systems. Features AI-powered image processing capabilities and demonstrates full-stack development skills including payment integration and user management.",
-      technologies: [
-        "Next.js",
-        "AI/ML",
-        "Payment Integration",
-        "SaaS",
-        "Image Processing",
-        "Full-Stack",
-      ],
+        "An image editing app with a credit system and integrated payments.",
+      technologies: ["Next.js", "AI", "Payments"],
       links: [
         {
           type: "View Project",

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <pattern id="cv-rib" width="4" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0V8" stroke="#000" stroke-opacity=".25" stroke-width="1.6"/>
+    </pattern>
+    <linearGradient id="cv-cotton" x2=".85" y2=".6">
+      <stop stop-color="#545454"/><stop offset=".29" stop-color="#303030"/><stop offset=".56" stop-color="#262626"/><stop offset=".82" stop-color="#191919"/><stop offset="1" stop-color="#101010"/>
+    </linearGradient>
+    <linearGradient id="cv-lining" x2=".15" y2="1">
+      <stop stop-color="#111"/><stop offset=".5" stop-color="#303030"/><stop offset="1" stop-color="#171717"/>
+    </linearGradient>
+    <linearGradient id="cv-stone" x2=".4" y2="1">
+      <stop stop-color="#e2d9cc"/><stop offset="1" stop-color="#f5f0e7"/>
+    </linearGradient>
+    <filter id="cv-soft-shadow" x="-25%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="11" stdDeviation="12" flood-color="#101422" flood-opacity=".15"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#101422" flood-opacity=".05"/>
+    </filter>
+    <path id="cv-hood-outline" d="M121 70Q112 49 124 28Q138 6 169 4Q201 2 215 21Q231 43 220 68L272 91Q287 98 291 115L324 225Q329 239 320 251L326 265 283 279 275 258Q262 250 256 226L246 188 250 256 245 264 245 292Q172 303 97 292L97 265 89 253 95 186 79 241Q76 250 66 256L58 278 15 264 21 248Q12 238 16 225L49 113Q54 96 70 90Z"/>
+    <g id="cv-tailoring" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M119 66Q131 85 171 96 203 87 222 65M121 63Q100 106 97 147 95 157 96 185M220 65Q246 108 244 148L246 188M21 249L64 257M276 258L320 251M97 265Q156 276 245 264"/>
+      <path d="M118 239 116 215Q135 206 138 185Q170 188 203 185 207 202 226 215L224 239Q173 244 118 239Z"/>
+      <path d="M121 217Q136 208 141 191M220 218Q204 208 200 190M123 234Q170 238 219 234M68 96Q91 114 97 147M270 93Q250 105 244 148" stroke-width="1.4"/>
+      <path d="m78 136 15 35-9-6m-29 72 18-22m195-82-22 39 12-6m11 52 13 20M93 240l11 12 39 5m96-11-13 8-29 4"/>
+    </g>
+    <g id="cv-hoodie">
+      <use href="#cv-hood-outline" fill="url(#cv-cotton)" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M122 66Q134 21 164 20 203 17 220 65Q203 87 171 96 135 86 122 66Z" fill="url(#cv-lining)"/>
+      <path d="M138 45Q147 32 166 30 196 28 207 49L171 86Z" fill="#121212"/>
+      <path d="M119 58Q141 32 172 92L170 98 128 78Z" fill="#393939"/>
+      <path d="M221 58Q201 40 165 96L173 98 208 83Z" fill="#292929"/>
+      <path d="M117 215Q135 206 138 185Q170 188 203 185 207 202 226 215L224 239Q173 244 118 239Z" fill="#2c2c2c"/>
+      <path d="M95 182L76 249 56 255Q73 211 89 141M245 179 262 241 282 258 254 131M103 118 133 127 101 121M231 135 212 145 240 138M94 201 113 253 101 255M244 202 225 253 240 250" fill="#000" opacity=".36"/>
+      <path d="M52 112Q83 74 115 74L79 95 34 195ZM125 51Q128 16 168 10L141 26ZM100 263Q177 268 244 259L178 270Z" fill="#fff" opacity=".11"/>
+      <path d="M98 266Q171 276 244 265V291Q174 302 98 291ZM20 249 65 258 57 277 16 264M277 259 320 251 326 264 284 278Z" fill="url(#cv-rib)"/>
+      <use href="#cv-tailoring" color="#121212" stroke-width="2.2"/>
+      <path d="M153 95Q149 120 150 157M186 95Q193 114 188 144" stroke="#080808" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <path d="M153 95Q149 120 150 157M186 95Q193 114 188 144" stroke="#616161" stroke-width="1.45" fill="none"/>
+      <path d="M150 153v8m38-21v8" stroke="#d0c8af" stroke-width="3"/>
+      <path d="M202 122v12m8-12-8 7 9 6" stroke="#d8d5c7" stroke-width="2.5" fill="none"/>
+    </g>
+  </defs>
+  <rect width="640" height="360" fill="url(#cv-stone)"/>
+  <rect x="53" y="43" width="534" height="364" rx="19" fill="#fff" filter="url(#cv-soft-shadow)"/>
+  <rect x="69" y="59" width="242" height="309" rx="10" fill="#f3f1ee"/>
+  <use href="#cv-hoodie" transform="translate(58 98) scale(.77)" filter="url(#cv-soft-shadow)"/>
+  <g fill="#191918">
+    <text x="338" y="96" font-size="17" font-weight="650" letter-spacing="1.3" fill="#746e66">OUTERWEAR</text>
+    <text x="337" y="138" font-weight="700" font-size="32" letter-spacing="-1">Classic hoodie</text>
+    <text x="338" y="171" font-size="22" fill="#696963">Charcoal</text>
+    <g stroke="#d3d1ce" fill="none" stroke-width="2">
+      <rect x="338" y="199" width="49" height="46" rx="7"/>
+      <rect x="396" y="199" width="49" height="46" rx="7" fill="#ffcf78" stroke="#ffcf78"/>
+      <rect x="454" y="199" width="49" height="46" rx="7"/>
+      <rect x="512" y="199" width="49" height="46" rx="7"/>
+    </g>
+    <g text-anchor="middle" font-size="21" font-weight="570"><text x="363" y="230">S</text><text x="420" y="230">M</text><text x="478" y="230">L</text><text x="536" y="230">XL</text></g>
+    <rect x="338" y="267" width="223" height="58" rx="9"/>
+    <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M380 289H401L403 307H378ZM386 291V286a5 5 0 0 1 10 0V291"/>
+    </g>
+    <text x="416" y="304" font-weight="550" font-size="23" fill="white">Add to bag</text>
+  </g>
+</svg>

@@ -1,17 +1,17 @@
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { Highlighter } from "@/components/magicui/highlighter";
 import { DATA } from "@/data/resume";
-import Link from "next/link";
+import { ArrowUpRight, Mail } from "lucide-react";
 
 // Underlined at rest, not only on hover: the link blue against the muted
 // paragraph grey is 1.04:1 (1.14:1 dark), so colour alone does not mark them
 // as links (WCAG 1.4.1). Hover thickens the line.
 const LINK_CLASS =
-  "rounded-sm text-link underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  "inline-flex min-h-11 items-center gap-1.5 rounded-sm text-link underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 export default function ContactSection() {
   return (
-    <div className="relative rounded-xl border p-10">
+    <div className="relative rounded-xl border px-5 pb-6 pt-10 sm:px-10">
       <div className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 rounded-xl border bg-primary px-4 py-1">
         <span className="text-sm font-medium text-background">Contact</span>
       </div>
@@ -31,34 +31,31 @@ export default function ContactSection() {
           }}
         />
       </div>
-      <div className="relative flex flex-col items-center gap-4 text-center">
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
+      <div className="relative flex flex-col items-center gap-3 text-center">
+        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">
           {"Get in "}
           <Highlighter action="underline" strokeWidth={3} isView delay={200}>
-            Touch
+            touch
           </Highlighter>
         </h2>
-        {/*
-          Each space sits inside its string: Chromium drops a space-only text
-          node next to React's <!-- --> separators from the accessibility
-          tree, which glued "or" to the links around it.
-        */}
-        <p className="mx-auto max-w-lg text-balance text-muted-foreground">
-          {"Open to new opportunities, collaborations and interesting projects. Just "}
-          <Link href={DATA.contact.social.email.url} className={LINK_CLASS}>
-            send me an email
-          </Link>
-          {" or "}
-          <Link
+        <p className="text-balance text-muted-foreground">
+          I’m open to new roles and collaborations.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-x-5 text-sm font-medium">
+          <a href={DATA.contact.social.email.url} className={LINK_CLASS}>
+            <Mail aria-hidden className="size-4" />
+            Email me
+          </a>
+          <a
             href={DATA.contact.social.LinkedIn.url}
             target="_blank"
             rel="noopener noreferrer"
             className={LINK_CLASS}
           >
-            message me on LinkedIn
-          </Link>
-          {" and I'll get back to you."}
-        </p>
+            LinkedIn
+            <ArrowUpRight aria-hidden className="size-4" />
+          </a>
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import GithubCalendar from "@/components/github-calendar";
-import { HighlightedText } from "@/components/highlighted-text";
+import { LocalTime } from "@/components/local-time";
+import { ProjectArtDefs } from "@/components/project-art";
 import { Highlighter } from "@/components/magicui/highlighter";
 import { LogoImage } from "@/components/logo-image";
 import ContactSection from "@/components/section/contact-section";
@@ -12,10 +13,9 @@ import { DATA } from "@/data/resume";
 import { cssBlurFade } from "@/lib/css-blur-fade";
 import { jsonLdHtml } from "@/lib/json-ld";
 import { PERSON_ID, SITE_AVATAR, WEBSITE_ID } from "@/lib/site";
-import { cn } from "@/lib/utils";
 import { toolsByRecency } from "@/lib/tools/registry";
 import { TOOLS_SECTION_LIVE } from "@/lib/tools/section-flag";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Mail, MapPin, Trophy } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
@@ -39,7 +39,7 @@ import Markdown from "react-markdown";
 const BLUR_FADE_DELAY = 0.04;
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-xl font-bold">{children}</h2>;
+  return <h2 className="text-xl font-semibold tracking-tight">{children}</h2>;
 }
 
 // The homepage is the profile: its ProfilePage node points at the Person and
@@ -64,6 +64,7 @@ const PROFILE_PAGE_JSON_LD = {
 
 export default function Page() {
   const firstName = DATA.name.split(" ")[0];
+  const { role, employer, venture } = DATA.introduction;
 
   return (
     <>
@@ -78,110 +79,91 @@ export default function Page() {
         Skip to main content
       </a>
       <main id="main-content" className="relative flex min-h-dvh flex-col gap-14">
+        <ProjectArtDefs />
         <section id="hero" className="scroll-mt-24">
-          <div className="mx-auto w-full max-w-2xl space-y-8">
-            <div className="flex flex-col justify-between gap-2 gap-y-6 md:flex-row">
-              <div className="order-2 flex flex-col gap-2 md:order-1">
-                {/*
-                  A block fade rather than the template's BlurFadeText so the
-                  lines can hold Highlighter marks. Two marks, one strong and
-                  one quiet: a highlighter stroke behind the name, then a thin
-                  underline under the current role once the fade settles.
-                */}
-                <div {...cssBlurFade({ delay: BLUR_FADE_DELAY, yOffset: 8, blur: 8 })}>
-                  <h1 className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl">
-                    {"Hi, I'm "}
-                    <Highlighter
-                      action="highlight"
-                      padding={[2, 6]}
-                      animationDuration={800}
-                      delay={550}
-                    >
-                      {firstName}
-                    </Highlighter>
-                    <span className="sr-only">. Software engineer based in Sri Lanka.</span>
-                  </h1>
-                </div>
-                <div {...cssBlurFade({ delay: BLUR_FADE_DELAY, yOffset: 8, blur: 8 })}>
-                  <p className="max-w-[600px] text-muted-foreground md:text-lg lg:text-xl">
-                    <HighlightedText
-                      text={DATA.description}
-                      marks={DATA.descriptionMarks}
-                      delay={1000}
-                    />
-                  </p>
-                </div>
-              </div>
-              <div {...cssBlurFade({ delay: BLUR_FADE_DELAY, className: "order-1 md:order-2" })}>
-                {/*
-                  The template's Avatar look (ring, shadow, border), drawn with
-                  next/image instead of Radix AvatarImage: Radix only mounts the
-                  <img> after a client-side load check, which keeps the photo
-                  out of the server HTML and delays the largest paint.
-                */}
-                <div className="relative size-24 shrink-0 overflow-hidden rounded-full border shadow-lg ring-4 ring-muted md:size-32">
-                  <Image
-                    src={DATA.avatarUrl}
-                    alt="Kavitha Kanchana, software engineer"
-                    fill
-                    sizes="(min-width: 768px) 128px, 96px"
-                    priority
-                    className="object-cover"
-                  />
-                </div>
+          <div {...cssBlurFade({ delay: BLUR_FADE_DELAY, className: "grid grid-cols-[auto_1fr] items-center gap-6 md:grid-cols-[1fr_auto] md:gap-x-4 md:gap-y-3" })}>
+            <div className="relative ml-1 size-24 rounded-full shadow-lg ring-4 ring-background ring-offset-1 ring-offset-border md:col-start-2 md:row-span-2 md:row-start-1 md:mb-5 md:mr-2 md:size-32">
+              <Image
+                src={DATA.avatarUrl}
+                alt={DATA.name}
+                fill
+                sizes="(min-width: 768px) 128px, 96px"
+                priority
+                className="rounded-full object-cover"
+              />
+              <svg aria-hidden="true" viewBox="0 0 36 35" className="absolute -right-3 -top-2 size-6 rotate-6 md:-right-4 md:-top-3 md:size-8">
+                <path d="M3 14 6 2M14 20Q21 10 26 7M20 30l13-4" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+              </svg>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground md:col-start-1 md:row-start-1">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="size-4" aria-hidden />
+                {DATA.location}
+              </span>
+              <LocalTime />
+            </div>
+            <div className="col-span-2 md:col-span-1">
+              <h1 className="relative w-fit text-[clamp(1.875rem,8.7vw,2.375rem)] font-semibold leading-[1.12] tracking-tighter md:text-5xl">
+                {"Hi, I’m "}
+                <span className="relative isolate inline-block">
+                  <svg className="absolute -left-[3%] bottom-[4%] -z-10 h-[44%] w-[106%] -rotate-1 fill-[hsl(var(--marker))]" aria-hidden="true" viewBox="0 0 346 54" preserveAspectRatio="none">
+                    <path d="M0 6 34 3 139 4 162 1 223 3 343 1 340 9 346 10 336 35 339 38 332 50 250 52 178 48 63 53 9 50 4 53 6 39 1 42 6 27 2 24 8 12Z" />
+                  </svg>
+                  {firstName}
+                </span>
+                <span className="sr-only">. Software engineer based in Sri Lanka.</span>
+                <svg aria-hidden="true" className="absolute left-full top-0 ml-10 hidden w-28 rotate-6 md:block" viewBox="0 0 100 44">
+                  <path d="M2 37C21 11 49 6 56 19C65 36 32 38 41 20C49 4 72 5 94 23M81 23Q87 21 95 24Q93 16 90 11" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </h1>
+              <p className="mt-3 max-w-sm text-balance text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl md:leading-normal">
+                <Highlighter action="underline" strokeWidth={2} delay={600}>
+                  <span className="whitespace-nowrap text-foreground">{role}</span>
+                </Highlighter>
+                {" at "}<strong className="whitespace-nowrap font-medium text-foreground">{employer}</strong>
+                {" and co‑founder of "}<strong className="whitespace-nowrap font-medium text-foreground">{venture}.</strong>
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-4 text-sm font-medium sm:gap-6">
+                <a href="#projects" className="group inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-3 text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 sm:px-4">
+                  View projects
+                  <ArrowDown className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5" aria-hidden />
+                </a>
+                <a href="#contact" className="inline-flex min-h-11 items-center gap-2 rounded-sm underline-offset-4 hover:underline">
+                  <Mail className="size-4" aria-hidden />
+                  Get in touch
+                </a>
               </div>
             </div>
           </div>
         </section>
 
         <section id="about" className="scroll-mt-24">
-          <div className="flex min-h-0 flex-col gap-y-4">
-            <div {...cssBlurFade({ delay: BLUR_FADE_DELAY })}>
-              <SectionHeading>About</SectionHeading>
+          <div {...cssBlurFade({ delay: BLUR_FADE_DELAY * 2 })}>
+            <SectionHeading>About</SectionHeading>
+            <div className="mt-4 text-pretty leading-relaxed text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground">
+              <Markdown>{DATA.summary}</Markdown>
             </div>
-            <div {...cssBlurFade({ delay: BLUR_FADE_DELAY * 2 })}>
-              <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-                <Markdown
-                  components={{
-                    a: ({ node, href, ...props }) =>
-                      href?.startsWith("http") ? (
-                        <a href={href} target="_blank" rel="noopener noreferrer" {...props} />
-                      ) : (
-                        <a href={href} {...props} />
-                      ),
-                  }}
-                >
-                  {DATA.summary}
-                </Markdown>
-              </div>
-            </div>
+            <a href="#hackathons" className="mt-1.5 inline-flex min-h-11 items-center gap-2.5 rounded-sm text-sm font-medium underline-offset-4 hover:underline">
+              <span className="relative isolate grid size-6 place-items-center">
+                <svg className="absolute inset-x-0 bottom-0 -z-10 h-4 w-6 -rotate-6 fill-[hsl(var(--marker))]" viewBox="0 0 24 16" aria-hidden="true">
+                  <path d="M0 2 24 0 23 4 24 14 12 15 0 16 2 11 0 10Z" />
+                </svg>
+                <Trophy className="size-[18px]" aria-hidden />
+              </span>
+              {DATA.achievement}
+              <ArrowDownRight aria-hidden className="size-4 text-muted-foreground" />
+            </a>
           </div>
         </section>
 
         <section id="work" className="scroll-mt-24">
-          <div className="flex min-h-0 flex-col gap-y-6">
-            <BlurFade delay={BLUR_FADE_DELAY}>
-              <SectionHeading>
-                {"Work "}
-                <Highlighter action="highlight" padding={[1, 4]} isView delay={200}>
-                  Experience
-                </Highlighter>
-              </SectionHeading>
-            </BlurFade>
-            <BlurFade delay={BLUR_FADE_DELAY * 2}>
-              <WorkSection work={DATA.work} asOf={new Date().toISOString()} />
-            </BlurFade>
-          </div>
+          <WorkSection work={DATA.work} asOf={new Date().toISOString()} />
         </section>
 
         <section id="education" className="scroll-mt-24">
           <div className="flex min-h-0 flex-col gap-y-6">
             <BlurFade delay={BLUR_FADE_DELAY}>
-              <SectionHeading>
-                <Highlighter action="underline" strokeWidth={2.5} isView delay={200}>
-                  Education
-                </Highlighter>
-              </SectionHeading>
+              <SectionHeading>Education</SectionHeading>
             </BlurFade>
             <div className="flex flex-col gap-8">
               {DATA.education.map((education, index) => {
@@ -195,7 +177,7 @@ export default function Page() {
                     <LogoImage
                       src={education.logoUrl}
                       alt=""
-                      className="col-start-1 row-span-3 row-start-1 self-center sm:row-span-2"
+                      className="col-start-1 row-span-3 row-start-1 self-center shadow-sm ring-0 sm:row-span-2"
                     />
                     <div className="col-start-2 row-start-1 flex items-center gap-2 font-semibold leading-snug">
                       {education.school}
@@ -241,62 +223,26 @@ export default function Page() {
         </section>
 
         <section id="skills" className="scroll-mt-24">
-          <div className="flex min-h-0 flex-col gap-y-4">
-            <BlurFade delay={BLUR_FADE_DELAY}>
-              <SectionHeading>
-                <Highlighter action="highlight" padding={[1, 4]} isView delay={200}>
-                  Skills
-                </Highlighter>
-              </SectionHeading>
-            </BlurFade>
-            <ul className="flex flex-wrap gap-2">
-              {DATA.skills.map((skill, id) => (
-                <li key={skill.name}>
-                  <BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.03}>
-                    <div className="flex h-8 w-fit items-center gap-2 rounded-xl border border-border bg-background px-4 ring-2 ring-border/20">
-                      {"icon" in skill && skill.icon ? (
-                        <skill.icon
-                          className="size-4 overflow-hidden rounded object-contain"
-                          aria-hidden
-                        />
-                      ) : "logo" in skill && skill.logo ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={skill.logo}
-                          alt=""
-                          width={"logoWide" in skill && skill.logoWide ? 38 : 16}
-                          height={"logoWide" in skill && skill.logoWide ? 14 : 16}
-                          loading="lazy"
-                          className={cn(
-                            "logoWide" in skill && skill.logoWide ? "h-3.5 w-auto" : "size-4",
-                            "object-contain",
-                            "invertOnDark" in skill && skill.invertOnDark && "dark:invert"
-                          )}
-                        />
-                      ) : null}
-                      <span className="text-sm font-medium text-foreground">{skill.name}</span>
-                    </div>
-                  </BlurFade>
-                </li>
+          <BlurFade delay={BLUR_FADE_DELAY}>
+            <SectionHeading>Skills</SectionHeading>
+            <dl className="mt-4 grid gap-y-3 text-sm leading-relaxed">
+              {DATA.skills.map(({ group, items }) => (
+                <div key={group} className="grid gap-x-3 sm:grid-cols-[8.75rem_1fr]">
+                  <dt className="font-medium">{group}</dt>
+                  <dd className="text-pretty text-muted-foreground">{items.join(", ")}</dd>
+                </div>
               ))}
-            </ul>
-          </div>
+            </dl>
+          </BlurFade>
         </section>
 
         <section id="github-contributions" className="scroll-mt-24">
-          <div className="flex min-h-0 flex-col gap-y-4">
-            <BlurFade delay={BLUR_FADE_DELAY}>
-              <SectionHeading>
-                {"GitHub "}
-                <Highlighter action="highlight" padding={[1, 4]} isView delay={200}>
-                  Contributions
-                </Highlighter>
-              </SectionHeading>
-            </BlurFade>
-            <BlurFade delay={BLUR_FADE_DELAY * 2}>
-              <GithubCalendar />
-            </BlurFade>
-          </div>
+          <BlurFade delay={BLUR_FADE_DELAY}>
+            <div className="flex flex-col gap-4">
+              <SectionHeading>GitHub contributions</SectionHeading>
+              <GithubCalendar profile={DATA.contact.social.GitHub.url} />
+            </div>
+          </BlurFade>
         </section>
 
         <section id="projects" className="scroll-mt-24">
