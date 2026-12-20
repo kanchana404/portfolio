@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ink from "./ink-motion.module.css";
 
 // Shared by the eight decorative covers. Keep the definitions outside any
 // hidden card so that patterns and filters stay available when the grid changes.
@@ -51,9 +52,11 @@ const sketches = {
       </g>
       <g filter="url(#project-pencil)" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" transform="translate(425 124) rotate(-23)">
         <path d="M-39 -40Q13 -69 29 13" fill="none" strokeWidth="4"/>
-        <path d="M0 26 24 0 49 10 57 86 0 88Z" fill="hsl(var(--marker))"/>
-        <circle cx="26" cy="17" r="4" fill="currentColor"/>
-        <path d="M14 67 41 43M29 68 40 58" strokeWidth="4"/>
+        <g className={ink.tag}>
+          <path d="M0 26 24 0 49 10 57 86 0 88Z" fill="hsl(var(--marker))"/>
+          <circle cx="26" cy="17" r="4" fill="currentColor"/>
+          <path d="M14 67 41 43M29 68 40 58" strokeWidth="4"/>
+        </g>
       </g>
       <path filter="url(#project-pencil)" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" d="m165 96-14-24m32 14-4-26m-30 55-28-6M475 253l21 14m-29-2 11 23" fill="none"/>
     </>
@@ -75,7 +78,7 @@ const sketches = {
         <ellipse cx="324" cy="114" rx="69" ry="11" fill="none"/>
         <g transform="translate(391 123)">
           <circle r="53" fill="hsl(var(--marker))"/><circle r="43" fill="hsl(var(--marker))" strokeWidth="3"/>
-          <path d="M0 0 9-42M0 0 -21-37M0 0 -42-7M0 0 -33 27M0 0 0 43M0 0 32 27M0 0 42 -4M0 0 33-27" strokeWidth="3"/>
+          <path className={ink.citrus} d="M0 0 9-42M0 0 -21-37M0 0 -42-7M0 0 -33 27M0 0 0 43M0 0 32 27M0 0 42 -4M0 0 33-27" strokeWidth="3"/>
           <circle r="5" fill="currentColor"/>
         </g>
         <path d="m272 163 30-10 11 32-32 10Zm54 47 12-35 31 15-12 33Z" fill="hsl(var(--muted))" strokeWidth="4"/>
@@ -100,7 +103,7 @@ const sketches = {
         <g transform="rotate(-7 263 146)">
           <path d="M153 64H356Q388 64 388 95V164Q388 194 357 194H220L165 241 172 194H151Q128 194 128 163V97Q128 64 153 64Z" fill="currentColor" transform="translate(6 9)"/>
           <path d="M153 64H356Q388 64 388 95V164Q388 194 357 194H220L165 241 172 194H151Q128 194 128 163V97Q128 64 153 64Z" fill="hsl(var(--muted))"/>
-          <g transform="translate(169 127) scale(1.11)" fill="hsl(var(--marker))" strokeWidth="3.4">
+          <g className={ink.stars} transform="translate(169 127) scale(1.11)" fill="hsl(var(--marker))" strokeWidth="3.4">
             <use href="#project-star"/><use href="#project-star" x="40"/><use href="#project-star" x="80"/><use href="#project-star" x="120"/><use href="#project-star" x="160"/>
           </g>
         </g>
@@ -128,7 +131,7 @@ const sketches = {
           <circle r="78" fill="hsl(var(--marker))" strokeWidth="6"/>
           <circle r="64" fill="hsl(var(--muted))" strokeWidth="4"/>
           <path d="M-46-20Q-38-44-14-49M17 46Q39 37 46 13" fill="none" strokeWidth="3.5"/>
-          <path d="m-33 -2 23 23 43-46" strokeWidth="14" fill="none"/>
+          <path className={ink.trace} pathLength="1" d="m-33 -2 23 23 43-46" strokeWidth="14" fill="none"/>
         </g>
         <path d="m418 87 11-31m16 49 25-17m-307 125-31 8m44 14-20 22" fill="none"/>
       </g>
@@ -147,7 +150,7 @@ const sketches = {
         <g transform="rotate(8 390 210)">
           <rect x="313" y="156" width="166" height="121" rx="14" fill="currentColor" transform="translate(6 8)"/>
           <rect x="313" y="156" width="166" height="121" rx="14" fill="hsl(var(--muted))"/>
-          <path d="M335 186H428" stroke="hsl(var(--marker))" strokeWidth="19"/>
+          <path className={ink.trace} pathLength="1" d="M335 186H428" stroke="hsl(var(--marker))" strokeWidth="19"/>
           <path d="M338 183H425M338 215H453M338 239H414" fill="none"/>
         </g>
         <path d="M366 87Q415 64 432 117L414 109M432 117 443 95" fill="none"/>
@@ -173,7 +176,9 @@ const sketches = {
           <ellipse cx="178" cy="235" rx="25" ry="10" fill="hsl(var(--marker))" strokeWidth="4"/>
         </g>
         <circle cx="322" cy="181" r="39" fill="hsl(var(--muted))"/>
-        <use href="#project-flash" transform="translate(322 181)" fill="currentColor"/>
+        <g transform="translate(322 181)">
+          <use className={ink.spark} href="#project-flash" fill="currentColor"/>
+        </g>
         <path d="M411 123H517Q535 123 535 142V202Q535 220 517 220H489L451 251 454 220H411Q393 220 393 202V142Q393 123 411 123Z" fill="hsl(var(--muted))"/>
         <path d="M415 157H507M415 181H484M430 96 425 71M450 93 459 61M472 101 497 83" fill="none"/>
       </g>
@@ -189,7 +194,7 @@ const sketches = {
         <circle cx="320" cy="178" r="73" fill="hsl(var(--marker))"/>
         <path d="M268 173Q269 142 306 127M332 230Q380 219 376 183" fill="none" strokeWidth="4"/>
         <circle cx="182" cy="154" r="21" fill="currentColor"/>
-        <circle cx="462" cy="103" r="26" fill="hsl(var(--muted))"/>
+        <circle className={ink.planet} cx="462" cy="103" r="26" fill="hsl(var(--muted))"/>
         <circle cx="483" cy="246" r="42" fill="hsl(var(--muted))"/>
         <path d="M440 245Q390 267 483 260T525 241" fill="none"/>
         <path d="M475 218Q498 216 507 237" fill="none" strokeWidth="4"/>
@@ -211,7 +216,9 @@ const sketches = {
         <path d="M318 51V309"/>
         <circle cx="318" cy="179" r="31" fill="hsl(var(--muted))"/>
         <path d="m310 168-10 11 10 11m16-22 10 11-10 11" strokeWidth="4" fill="none"/>
-        <use href="#project-flash" transform="translate(464 86) scale(1.39)" fill="hsl(var(--marker))"/>
+        <g transform="translate(464 86) scale(1.39)">
+          <use className={ink.spark} href="#project-flash" fill="hsl(var(--marker))"/>
+        </g>
         <path d="m495 62 17-17m-6 45 25 1M144 249l-25 11M149 270l-17 20" fill="none"/>
       </g>
     </>
@@ -225,7 +232,7 @@ export function ProjectArt({ artwork }: { artwork: Artwork }) {
     <svg
       aria-hidden="true"
       viewBox="0 0 640 360"
-      className="block size-full bg-muted text-foreground motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
+      className="block size-full bg-muted text-foreground motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03] motion-safe:group-focus-visible:scale-[1.03]"
     >
       {sketches[artwork]}
     </svg>

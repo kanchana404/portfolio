@@ -1,5 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import GithubCalendar from "@/components/github-calendar";
+import ink from "@/components/ink-motion.module.css";
 import { LocalTime } from "@/components/local-time";
 import { ProjectArtDefs } from "@/components/project-art";
 import { Highlighter } from "@/components/magicui/highlighter";
@@ -91,8 +92,18 @@ export default function Page() {
                 priority
                 className="rounded-full object-cover"
               />
-              <svg aria-hidden="true" viewBox="0 0 36 35" className="absolute -right-3 -top-2 size-6 rotate-6 md:-right-4 md:-top-3 md:size-8">
-                <path d="M3 14 6 2M14 20Q21 10 26 7M20 30l13-4" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 36 35"
+                className={`${ink.rays} absolute -right-3 -top-2 size-6 rotate-6 md:-right-4 md:-top-3 md:size-8`}
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                fill="none"
+              >
+                <path pathLength="1" d="M3 14 6 2" />
+                <path pathLength="1" d="M14 20Q21 10 26 7" />
+                <path pathLength="1" d="M20 30l13-4" />
               </svg>
             </div>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground md:col-start-1 md:row-start-1">
@@ -106,14 +117,26 @@ export default function Page() {
               <h1 className="relative w-fit text-[clamp(1.875rem,8.7vw,2.375rem)] font-semibold leading-[1.12] tracking-tighter md:text-5xl">
                 {"Hi, I’m "}
                 <span className="relative isolate inline-block">
-                  <svg className="absolute -left-[3%] bottom-[4%] -z-10 h-[44%] w-[106%] -rotate-1 fill-[hsl(var(--marker))]" aria-hidden="true" viewBox="0 0 346 54" preserveAspectRatio="none">
+                  <svg className={`${ink.marker} absolute -left-[3%] bottom-[4%] -z-10 h-[44%] w-[106%] -rotate-1 fill-[hsl(var(--marker))]`} aria-hidden="true" viewBox="0 0 346 54" preserveAspectRatio="none">
                     <path d="M0 6 34 3 139 4 162 1 223 3 343 1 340 9 346 10 336 35 339 38 332 50 250 52 178 48 63 53 9 50 4 53 6 39 1 42 6 27 2 24 8 12Z" />
                   </svg>
                   {firstName}
                 </span>
                 <span className="sr-only">. Software engineer based in Sri Lanka.</span>
-                <svg aria-hidden="true" className="absolute left-full top-0 ml-10 hidden w-28 rotate-6 md:block" viewBox="0 0 100 44">
-                  <path d="M2 37C21 11 49 6 56 19C65 36 32 38 41 20C49 4 72 5 94 23M81 23Q87 21 95 24Q93 16 90 11" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" />
+                <svg
+                  aria-hidden="true"
+                  className={`${ink.arrow} pointer-events-none absolute bottom-full left-24 mb-1 w-20 rotate-[195deg] md:bottom-auto md:left-full md:top-0 md:ml-10 md:w-28 md:rotate-6`}
+                  viewBox="0 0 100 44"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.85"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path
+                    pathLength="1"
+                    d="M2 37C21 11 49 6 56 19C65 36 32 38 41 20C49 4 72 5 95 24Q87 21 81 23Q87 21 95 24Q93 16 90 11"
+                  />
                 </svg>
               </h1>
               <p className="mt-3 max-w-sm text-balance text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl md:leading-normal">

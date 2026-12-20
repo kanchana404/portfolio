@@ -1,0 +1,84 @@
+@keyframes swipe {
+  from { clip-path: polygon(0 0, 0 0, -8% 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 110% 0, 102% 100%, 0 100%); }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1.05; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Slow down through the loop and flick back along the arrowhead. */
+@keyframes sketch {
+  from { stroke-dashoffset: 1; }
+  7% { stroke-dashoffset: .96; }
+  28% { stroke-dashoffset: .69; }
+  54% { stroke-dashoffset: .5; }
+  79% { stroke-dashoffset: .205; }
+  88% { stroke-dashoffset: .136; }
+  93% { stroke-dashoffset: .067; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes lift {
+  45% { transform: translateY(-8px); }
+}
+
+@keyframes glint {
+  45% { transform: scale(1.24) rotate(14deg); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Start as the hero settles. Backwards fill leaves the original art at rest. */
+  .marker {
+    animation: swipe 340ms cubic-bezier(.3, 0, .2, 1) 440ms backwards;
+  }
+
+  .arrow path {
+    stroke-dasharray: 1 2;
+    animation: sketch 650ms linear 800ms backwards;
+  }
+
+  .rays path,
+  button:is(:hover, :focus-visible) .trace {
+    stroke-dasharray: 1 2;
+    animation: draw 360ms ease-out backwards;
+  }
+
+  .rays path {
+    animation-duration: 130ms;
+    animation-delay: 1430ms;
+  }
+
+  .rays path:nth-child(2) { animation-delay: 1490ms; }
+  .rays path:nth-child(3) { animation-delay: 1550ms; }
+
+  /* Move one detail inside each sketch, keeping the existing SVG poses. */
+  .tag,
+  .citrus,
+  .planet {
+    transition: transform 480ms cubic-bezier(.2, .85, .35, 1.4);
+  }
+
+  .tag { transform-origin: 26px 17px; }
+  button:is(:hover, :focus-visible) .tag { transform: rotate(16deg); }
+  button:is(:hover, :focus-visible) .citrus { transform: rotate(32deg); }
+  button:is(:hover, :focus-visible) .planet { transform: translate(-25px, -9px); }
+
+  button:is(:hover, :focus-visible) .stars use {
+    animation-name: lift;
+    animation-duration: 300ms;
+    animation-timing-function: ease-in-out;
+  }
+
+  .stars use:nth-child(2) { animation-delay: 55ms; }
+  .stars use:nth-child(3) { animation-delay: 110ms; }
+  .stars use:nth-child(4) { animation-delay: 165ms; }
+  .stars use:nth-child(5) { animation-delay: 220ms; }
+
+  button:is(:hover, :focus-visible) .spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: glint 440ms ease-in-out;
+  }
+}
